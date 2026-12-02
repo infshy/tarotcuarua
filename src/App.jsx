@@ -7,6 +7,7 @@ import Loader from './components/Loader'
 import LoginModal from './components/LoginModal'
 
 const Home = lazy(() => import('./pages/Home'))
+const Reading = lazy(() => import('./pages/Reading'))
 
 function NotFound() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
         <Suspense fallback={<Loader full />}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/trai-bai" element={<Reading />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
