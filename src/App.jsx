@@ -1,0 +1,44 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Starfield from './components/Starfield'
+import Loader from './components/Loader'
+import LoginModal from './components/LoginModal'
+
+const Home = lazy(() => import('./pages/Home'))
+
+function NotFound() {
+  return (
+    <div className="container-x grid min-h-[60vh] place-items-center pt-32 text-center">
+      <div>
+        <h1 className="h-display text-6xl">Lạc giữa các vì sao</h1>
+        <p className="mt-4 text-plum/65">Trang bạn tìm không tồn tại.</p>
+        <Link to="/" className="btn-primary mt-8">Về trang chủ</Link>
+      </div>
+    </div>
+  )
+}
+
+export default function App() {
+  const { pathname } = useLocation()
+  const [login, setLogin] = useState(false)
+  useEffect(() => { window.scrollTo({ top: 0 }) }, [pathname])
+
+  return (
+    <>
+      <Starfield />
+      <Header onLogin={() => setLogin(true)} />
+      <main id="top" key={pathname} className="page-in min-h-screen">
+        <Suspense fallback={<Loader full />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
+      {login && <LoginModal onClose={() => setLogin(false)} />}
+    </>
+  )
+}
