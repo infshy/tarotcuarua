@@ -8,6 +8,7 @@ import LoginModal from './components/LoginModal'
 
 const Home = lazy(() => import('./pages/Home'))
 const Reading = lazy(() => import('./pages/Reading'))
+const Daily = lazy(() => import('./pages/Daily'))
 
 function NotFound() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/trai-bai" element={<Reading />} />
+            <Route path="/hang-ngay" element={<Daily />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
