@@ -11,6 +11,7 @@ const Reading = lazy(() => import('./pages/Reading'))
 const Library = lazy(() => import('./pages/Library'))
 const CardDetail = lazy(() => import('./pages/CardDetail'))
 const Daily = lazy(() => import('./pages/Daily'))
+const Journal = lazy(() => import('./pages/Journal'))
 
 function NotFound() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/thu-vien" element={<Library />} />
             <Route path="/thu-vien/:id" element={<CardDetail />} />
             <Route path="/hang-ngay" element={<Daily />} />
+            <Route path="/nhat-ky" element={<Journal onLogin={() => setLogin(true)} />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
