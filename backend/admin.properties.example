@@ -1,0 +1,3 @@
+# Chép file này thành admin.properties rồi đặt mật khẩu quản trị
+shop.admin.username=admin
+shop.admin.password=

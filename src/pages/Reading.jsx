@@ -185,7 +185,7 @@ function interpret(spread, item, i) {
 }
 
 function ResultStep({ spread, question, cards, onAgain }) {
-  const { addEntry, user } = useApp()
+  const { addEntry } = useApp()
   const [flipped, setFlipped] = useState(cards.map(() => false))
   const [note, setNote] = useState('')
   const [saved, setSaved] = useState(false)
@@ -248,7 +248,7 @@ function ResultStep({ spread, question, cards, onAgain }) {
               {saved && <Link to="/nhat-ky" className="text-sm text-gold hover:underline">Mở nhật ký →</Link>}
               <button className="btn-ghost ml-auto" onClick={onAgain}>Trải bài mới</button>
             </div>
-            {!user && <p className="mt-3 text-xs text-plum/45">Bạn có thể đăng nhập để đồng bộ nhật ký khi có tài khoản thật.</p>}
+            <p className="mt-3 text-xs text-plum/45">Nhật ký hiện chỉ lưu trên trình duyệt này.</p>
           </div>
         </div>
       )}

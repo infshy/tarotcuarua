@@ -1,30 +1,29 @@
-import { createContext, useCallback, useContext, useMemo } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import useLocalStorage from '../hooks/useLocalStorage'
+import { authApi } from '../services/authApi'
 
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)
 
-const seedJournal = [
-  {
-    id: 'seed-1', createdAt: '2026-10-28T21:15:00', spreadId: 'ppf', question: 'Mình nên chú ý điều gì trong tháng tới?',
-    cards: [
-      { cardId: 'the-hermit', reversed: false, position: 'Quá khứ' },
-      { cardId: 'the-star', reversed: false, position: 'Hiện tại' },
-      { cardId: 'ace-of-cups', reversed: false, position: 'Tương lai' },
-    ],
-    note: 'Cảm giác nhẹ nhõm. Có lẽ mình cần cho bản thân thêm hy vọng.',
-  },
-  {
-    id: 'seed-2', createdAt: '2026-11-02T08:40:00', spreadId: 'one', question: 'Thông điệp cho tuần mới?',
-    cards: [{ cardId: 'strength', reversed: true, position: 'Thông điệp' }],
-    note: '',
-  },
-]
+// Bản cũ tạo sẵn 2 mục nhật ký giả (id và ghi chú gốc ghi ở đây) và lưu vào trình duyệt.
+// Mục nào người dùng đã tự sửa ghi chú thì giữ lại.
+const OLD_SAMPLE_NOTES = {
+  'seed-1': 'Cảm giác nhẹ nhõm. Có lẽ mình cần cho bản thân thêm hy vọng.',
+  'seed-2': '',
+}
 
 export function AppProvider({ children }) {
-  const [journal, setJournal] = useLocalStorage('mt.journal', seedJournal)
+  const [journal, setJournal] = useLocalStorage('mt.journal', [])
+  useEffect(() => { setJournal((j) => j.filter((e) => OLD_SAMPLE_NOTES[e.id] !== e.note)) }, [setJournal])
   const [daily, setDaily] = useLocalStorage('mt.daily', [])
-  const [user, setUser] = useLocalStorage('mt.user', null)
+  // Tài khoản lấy từ server (không lưu trong trình duyệt)
+  const [user, setUser] = useState(null)
+  // Thông tin không đổi thì giữ nguyên đối tượng cũ, để các trang theo dõi user không tải lại mãi
+  const refreshUser = useCallback(() => authApi.me()
+    .then((next) => setUser((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next)))
+    .catch(() => setUser(null)), [])
+  useEffect(() => { refreshUser() }, [refreshUser])
+  const logout = useCallback(() => authApi.logout().catch(() => {}).then(refreshUser), [refreshUser])
 
   const addEntry = useCallback((entry) => {
     const e = { id: `e-${Date.now()}`, createdAt: new Date().toISOString(), note: '', ...entry }
@@ -36,8 +35,8 @@ export function AppProvider({ children }) {
   const addDaily = useCallback((rec) => setDaily((d) => [rec, ...d.filter((x) => x.date !== rec.date)]), [setDaily])
 
   const value = useMemo(
-    () => ({ journal, addEntry, updateNote, removeEntry, daily, addDaily, user, setUser }),
-    [journal, addEntry, updateNote, removeEntry, daily, addDaily, user, setUser],
+    () => ({ journal, addEntry, updateNote, removeEntry, daily, addDaily, user, setUser, refreshUser, logout }),
+    [journal, addEntry, updateNote, removeEntry, daily, addDaily, user, refreshUser, logout],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

@@ -1,15 +1,25 @@
-// Lớp truy cập dữ liệu. Hiện dùng mock + localStorage.
-// Khi có backend Spring Boot, chỉ cần đổi thân các hàm sang request() bên dưới
-// (ví dụ: GET /api/cards, POST /api/readings, GET /api/daily).
+// Lớp truy cập dữ liệu.
+// - Cửa hàng: gọi backend Spring Boot (thư mục backend/) qua request().
+// - Lá bài, bài viết: vẫn dùng dữ liệu có sẵn trong frontend.
 import { CARDS, getCard } from '../data/cards'
 import { KNOWLEDGE } from '../data/content'
 
 const BASE_URL = import.meta.env.VITE_API_URL || '/api'
-// eslint-disable-next-line no-unused-vars
-async function request(path, options) {
-  const res = await fetch(`${BASE_URL}${path}`, { headers: { 'Content-Type': 'application/json' }, ...options })
-  if (!res.ok) throw new Error(`API ${res.status}`)
-  return res.json()
+export async function request(path, options = {}) {
+  const headers = {}
+  // Chuỗi là JSON; URLSearchParams và FormData thì để trình duyệt tự đặt Content-Type
+  if (typeof options.body === 'string') headers['Content-Type'] = 'application/json'
+  // Chống CSRF: gửi lại mã server đặt trong cookie (cần cho các thao tác quản trị)
+  const token = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/)
+  if (token && options.method && options.method !== 'GET') headers['X-XSRF-TOKEN'] = decodeURIComponent(token[1])
+
+  const res = await fetch(`${BASE_URL}${path}`, { ...options, headers })
+  if (!res.ok) {
+    // Gắn mã lỗi và lời giải thích của server (trường detail) để trang hiển thị đúng thông báo
+    const body = await res.json().catch(() => ({}))
+    throw Object.assign(new Error(`API ${res.status}`), { status: res.status, detail: body.detail })
+  }
+  return res.status === 204 ? null : res.json()
 }
 
 const delay = (ms = 450) => new Promise((r) => setTimeout(r, ms))
@@ -18,6 +28,10 @@ export const api = {
   async getCards() { await delay(); return CARDS },
   async getCard(id) { await delay(300); return getCard(id) || null },
   async getArticles() { await delay(250); return KNOWLEDGE },
+  getProducts: () => request('/products'),
+  getProduct: (slug) => request(`/products/${encodeURIComponent(slug)}`),
+  placeOrder: (order) => request('/orders', { method: 'POST', body: JSON.stringify(order) }),
+  myOrders: () => request('/account/orders'),
 }
 
 // ---- Tiện ích dùng chung cho rút bài ----

@@ -13,6 +13,11 @@ const CardDetail = lazy(() => import('./pages/CardDetail'))
 const Daily = lazy(() => import('./pages/Daily'))
 const Journal = lazy(() => import('./pages/Journal'))
 const Knowledge = lazy(() => import('./pages/Knowledge'))
+const Shop = lazy(() => import('./pages/Shop'))
+const ProductDetail = lazy(() => import('./pages/ProductDetail'))
+const Cart = lazy(() => import('./pages/Cart'))
+const MyOrders = lazy(() => import('./pages/MyOrders'))
+const AdminPage = lazy(() => import('./pages/admin/AdminPage'))
 
 function NotFound() {
   return (
@@ -45,6 +50,11 @@ export default function App() {
             <Route path="/hang-ngay" element={<Daily />} />
             <Route path="/nhat-ky" element={<Journal onLogin={() => setLogin(true)} />} />
             <Route path="/kien-thuc" element={<Knowledge />} />
+            <Route path="/cua-hang" element={<Shop />} />
+            <Route path="/cua-hang/:slug" element={<ProductDetail />} />
+            <Route path="/gio-hang" element={<Cart onLogin={() => setLogin(true)} />} />
+            <Route path="/don-hang" element={<MyOrders onLogin={() => setLogin(true)} />} />
+            <Route path="/quan-tri" element={<AdminPage onLogin={() => setLogin(true)} />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
