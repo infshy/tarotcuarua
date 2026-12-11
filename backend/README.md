@@ -45,6 +45,8 @@ cd backend
 | `POST /api/admin/images` | Quản trị | Tải ảnh sản phẩm |
 
 ## Khi deploy
+Trên VPS Ubuntu, chạy `bash scripts/deploy-vps.sh` ở thư mục gốc; script làm đủ các việc dưới đây (xem [tài liệu triển khai](../docs/09-nghiem-thu-trien-khai.md)). Làm tay thì:
+
 Đặt `SPRING_PROFILES_ACTIVE=prod`, `DB_URL`, `DB_USER`, `DB_PASSWORD` (PostgreSQL),
 `ADMIN_PASSWORD` (nên dài và khó đoán vì web công khai) và `UPLOAD_DIR` (thư mục lưu ảnh, nhớ sao lưu).
 Bắt buộc chạy sau HTTPS.
