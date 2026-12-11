@@ -5,3 +5,6 @@ dist/
 *.log
 .DS_Store
 .vscode/
+
+# Báo cáo nộp riêng, có thông tin cá nhân
+docs/bao-cao/

@@ -1,0 +1,7 @@
+Kiểm thử đơn vị và tích hợp backend (./mvnw test), chạy ngày 10/12/2026
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.310 s -- in vn.turtletarot.shop.AdminApiTests
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.931 s -- in vn.turtletarot.shop.AuthApiTests
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in vn.turtletarot.shop.OrderApiTests
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in vn.turtletarot.shop.ProductApiTests
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
