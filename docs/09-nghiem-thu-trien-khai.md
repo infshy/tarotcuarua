@@ -12,7 +12,7 @@
 | 7 | Chống lạm dụng (NFR-08) | TK-08 | Đạt trên bản triển khai (TC-31 trước đó không đạt) |
 | 8 | Chạy trên VPS với PostgreSQL, HTTPS (NFR-09) | TK-01 đến TK-11 | Đạt |
 
-**Kết luận:** đạt các yêu cầu đã đặt ra và đã chạy trên VPS. Trước khi bán thật cần thay sản phẩm mẫu và kiểm tra thủ tục thông báo website (rủi ro R-07).
+**Kết luận:** đạt các yêu cầu đã đặt ra và đã chạy trên VPS. Trước khi bán thật cần thay sản phẩm mẫu và kiểm tra thủ tục thông báo website.
 
 ## Bản phát hành
 - Phiên bản: `1.0.0` (trong `package.json`), mã nguồn tại nhánh `main`.

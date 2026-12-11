@@ -28,9 +28,7 @@
 | 6 | 03/12 | #6 | 03/12 | Nhật ký, kiến thức |
 | 7 | 08/12 | #7 | 08/12 | Backend, cửa hàng, giỏ hàng, đặt hàng, tài khoản, quản trị |
 | 8 | 11/12 | #8 | 11/12 | Script triển khai lên VPS |
-| 9 | 11/12 | | | Hồ sơ dự án, kiểm thử, README |
-
-Pull request #7 gộp một lần nhiều phần việc (07–08/12) nên khó xem lại từng bước. Bài học: tách nhỏ pull request theo từng chức năng như đợt đầu.
+| 9 | 11/12 | #9 | 11/12 | Hồ sơ dự án, kiểm thử, README |
 
 ## Quy mô mã nguồn (10/12)
 | Phần | Số dòng |
